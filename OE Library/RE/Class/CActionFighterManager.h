@@ -5,14 +5,27 @@
 class Fighter;
 class DisposeInfo;
 
+struct FighterDistanceEntry
+{
+    int32_t fighterIndex;
+    float horizontalDistanceSq;
+};
+
 class CActionFighterManager : public CActionBase
 {
     typedef int(__fastcall* _AddDisposeForSpawn)(void* thisPtr, void* inf);
     typedef void(__fastcall* _ProcessDisposeQueue)(void* thisPtr);
 
     typedef Fighter*(__fastcall* _GetFighterByUID)(void* thisPtr, int uid);
+    typedef int(__fastcall* _CollectNearbyFightersToFighter)(CActionFighterManager* manager, unsigned int fighterIndex,
+        FighterDistanceEntry* entries, unsigned int initCount, int excludedTypeMask, int usePresentFighters,
+        float maxHeightDelta);
+
+    static _CollectNearbyFightersToFighter ASM_CollectNearbyFightersToFighter;
 
 public:
+    static constexpr int FighterSlotCount = 63;
+
 	char pad_0160[184]; //0x0160
 	class Fighter* fighters[64]; //0x0218 assigns disposeinfo first, then the fighter once created
 	uint64_t presentFighters; //0x0418
@@ -47,6 +60,10 @@ public:
     {
         return ASM_GetFighterByUID(this, uid);
     }
+
+    // Pass room for FighterSlotCount entries. The returned count covers the entries sorted by distance.
+    int CollectNearbyFightersToFighter(int fighterIndex, FighterDistanceEntry* entries, int entryCapacity,
+        int excludedTypeMask, bool usePresentFighters, float maxHeightDelta);
 
     int AddDisposeForSpawn(DisposeInfo* inf)
     {

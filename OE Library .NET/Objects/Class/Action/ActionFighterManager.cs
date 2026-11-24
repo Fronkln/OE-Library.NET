@@ -4,8 +4,17 @@ using System.Runtime.InteropServices;
 
 namespace OELibrary
 {
+    [StructLayout(LayoutKind.Sequential)]
+    public struct FighterDistanceEntry
+    {
+        public int FighterIndex;
+        public float HorizontalDistanceSq;
+    }
+
     public static class ActionFighterManager
     {
+        private const int MaximumFighters = 63;
+
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_ACTIONFIGHTERMANAGER_IS_FIGHTER_PRESENT", CallingConvention = CallingConvention.Cdecl)]
         [return: MarshalAs(UnmanagedType.U1)]
         internal static extern bool OELib_ActionFighterManager_IsFighterPresent(int index);
@@ -29,6 +38,9 @@ namespace OELibrary
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_CACTIONFIGHTERMANAGER_GETFIGHTERBYUID", CallingConvention = CallingConvention.Cdecl)]
         internal static extern IntPtr OELib_ActionFighterManager_GetFighterByUID(int index);
 
+        [DllImport("OE Library.dll", EntryPoint = "OE_LIB_CACTIONFIGHTERMANAGER_COLLECT_NEARBY_FIGHTERS_TO_FIGHTER", CallingConvention = CallingConvention.Cdecl)]
+        private static extern int OELib_ActionFighterManager_CollectNearbyFightersToFighter(int fighterIndex, [Out] FighterDistanceEntry[] entries, int entryCapacity, int excludedTypeMask, int usePresentFighters, float maxHeightDelta);
+
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_ACTIONFIGHTERMANAGER_GET_PLAYER", CallingConvention = CallingConvention.Cdecl)]
         internal static extern IntPtr OELib_ActionFighterManager_GetPlayer();
 
@@ -51,6 +63,21 @@ namespace OELibrary
         public static Fighter GetFighterByUID(int index)
         {
             return new Fighter() { Pointer = OELib_ActionFighterManager_GetFighterByUID(index) };
+        }
+
+        public static FighterDistanceEntry[] CollectNearbyFightersToFighter(int fighterIndex, int excludedTypeMask = 0, bool usePresentFighters = false, float maxHeightDelta = float.MaxValue)
+        {
+            // The native routine requires room to initialize every fighter slot.
+            var entries = new FighterDistanceEntry[MaximumFighters];
+
+            int count = OELib_ActionFighterManager_CollectNearbyFightersToFighter(fighterIndex, entries, entries.Length, excludedTypeMask, usePresentFighters ? 1 : 0, maxHeightDelta);
+
+            if (count == 0)
+                return new FighterDistanceEntry[0];
+
+            Array.Resize(ref entries, count);
+
+            return entries;
         }
 
         public static int AddDisposeForSpawn(DisposeInfo inf)

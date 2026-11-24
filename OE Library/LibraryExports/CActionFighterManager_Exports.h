@@ -22,6 +22,16 @@ OE_LIBRARY_EXPORT inline Fighter* OE_LIB_CACTIONFIGHTERMANAGER_GETFIGHTERBYUID(i
 	return fman->GetFighterByUID(index);
 }
 
+OE_LIBRARY_EXPORT inline int OE_LIB_CACTIONFIGHTERMANAGER_COLLECT_NEARBY_FIGHTERS_TO_FIGHTER(int fighterIndex, FighterDistanceEntry* entries, int entryCapacity, int excludedTypeMask, int usePresentFighters, float maxHeightDelta)
+{
+	CActionFighterManager* fman = *OEStatics::ActionFighterManager;
+
+	if (fman == nullptr)
+		return 0;
+
+    return fman->CollectNearbyFightersToFighter(fighterIndex, entries, entryCapacity, excludedTypeMask, usePresentFighters != 0, maxHeightDelta);
+}
+
 OE_LIBRARY_EXPORT inline int OE_LIB_CACTIONFIGHTERMANAGER_ADD_DISPOSE_FOR_SPAWN(DisposeInfo* inf)
 {
     CActionFighterManager* fman = *OEStatics::ActionFighterManager;

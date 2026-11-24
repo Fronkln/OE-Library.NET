@@ -51,4 +51,24 @@ extern "C"
 
         return *val;
     }
+
+    OE_LIBRARY_EXPORT inline void* OE_LIB_SEQUENCEMANAGER_GETTER_CURRENT_MISSION_RAW_DATA()
+    {
+        CSequenceManager* seqMan = *OEStatics::SequenceManager;
+
+        if (seqMan == nullptr)
+            return 0;
+
+        return seqMan->missionData;
+    }
+
+    OE_LIBRARY_EXPORT inline void* OE_LIB_SEQUENCEMANAGER_GETTER_NEXT_MISSION_RAW_DATA()
+    {
+        CSequenceManager* seqMan = *OEStatics::SequenceManager;
+
+        if (seqMan == nullptr)
+            return 0;
+
+        return seqMan->nextMissionData;
+    }
 }

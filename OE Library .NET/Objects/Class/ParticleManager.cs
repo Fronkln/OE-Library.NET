@@ -13,7 +13,7 @@ namespace OELibrary
 
 
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_PARTICLEMANAGER_PLAY", CallingConvention = CallingConvention.Cdecl)]
-        internal static extern void OELib_ParticleManager_Play(int particleID, IntPtr mtx);
+        internal static extern void OELib_ParticleManager_Play(uint particleID, IntPtr mtx);
 
 
         public static int LoadArchive(string archiveName) 
@@ -29,14 +29,14 @@ namespace OELibrary
             OELib_ParticleManager_UnloadArchive(archiveID);
         }
 
-        public static void Play(int particleID, Matrix4x4 mtx)
+        public static void Play(uint particleID, Matrix4x4 mtx)
         {
             var mtxPtr = mtx.ToIntPtr();
             OELib_ParticleManager_Play(particleID, mtxPtr);
             Marshal.FreeHGlobal(mtxPtr);
         }
 
-        public static void Play(int particleID, Vector3 position)
+        public static void Play(uint particleID, Vector3 position)
         {
             Matrix4x4 mtx = Matrix4x4.Default;
             mtx.Position = position;

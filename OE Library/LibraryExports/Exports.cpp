@@ -13,12 +13,16 @@
 #include "CInputDeviceListener_Exports.h"
 #include "CActInputManager_Exports.h"
 #include "CSequenceManager_Exports.h"
+#include "CScenarioManager_Exports.h"
 #include "CParticleManager_Exports.h"
+#include "CActionMotionManager_Exports.h"
+#include "CActionCtrlTypeManager_Exports.h"
 
 #include "EntityMotion_Exports.h"
 #include "HumanMotion_Exports.h"
 
 #include "Input_Exports.h"
+#include "physics_exports.h"
 
 #include "MemoryMgr.h"
 #include "PatternScan.h"

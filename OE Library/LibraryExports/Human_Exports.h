@@ -10,11 +10,27 @@ OE_LIBRARY_EXPORT inline HumanMotion* OE_LIB_HUMAN_GETTER_MOTION(Human* human)
     return human->motionPtr;
 }
 
-OE_LIBRARY_EXPORT inline void OE_LIB_HUMAN_WARP_TO_POSITION(Human* human, vec3f pos)
+OE_LIBRARY_EXPORT inline void OE_LIB_HUMAN_WARP_TO_POSITION(Human* human, vec4f* pos)
 {
     if (human == nullptr)
         return;
 
-    vec4f vec4 = (vec4f)pos;
-    human->WarpToPosition(&vec4);
+    vec4f vec4 = *pos;
+    human->WarpToPosition(vec4);
+}
+
+OE_LIBRARY_EXPORT inline bool OE_LIB_HUMAN_IS_PLAYER(Human* human)
+{
+    if (human == nullptr)
+        return false;
+
+    return human->IsPlayer();
+}
+
+OE_LIBRARY_EXPORT inline int OE_LIB_HUMAN_GET_FIGHTER_INDEX(Human* human)
+{
+    if (human == nullptr)
+        return -1;
+
+    return human->GetFighterIndex();
 }

@@ -29,6 +29,11 @@ class OE
 	static _OE_CJob_Phase_Execute phase_execute_trampoline;
 
 public:
+	static void* m_freeCursorPos;
+#if Y0 || YK1
+	static std::uint8_t m_freeCursorOrigBytes[];
+#endif
+
 	static void InitHook()
 	{
 		if (m_hookInit)
@@ -37,6 +42,7 @@ public:
 		MH_Initialize();
 #if !Y0DC
 		void* updateFunc = PatternScan("40 53 55 57 41 56 41 57 48 83 EC ? 8B 15 ? ? ? ? 4C 63 F9 48 8D 0D ? ? ? ? E8 ? ? ? ? 4B 8D 04 7F 44 89 3D ? ? ? ?");
+		m_freeCursorPos = PatternScan("8B D3 48 8B CF E8 ? ? ? ? 4C 8B 74 24");
 #else
 		void* updateFunc = PatternScan("40 53 55 56 41 54 41 56");
 #endif

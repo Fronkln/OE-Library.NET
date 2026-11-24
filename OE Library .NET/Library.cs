@@ -58,6 +58,7 @@ namespace OELibrary
                 //  DXHook.Init();
 
                 OE.Init();
+                NET.NativeFunctions.NativeFunction.Init();
                 ModLoader.InitializeMods();
 
                 OE.RegisterJob(JobPhase.Camera, OETaskManager.Update);

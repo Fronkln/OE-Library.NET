@@ -25,3 +25,11 @@ OE_LIBRARY_EXPORT inline vec4f OE_LIB_ENTITY_GET_POSITION(Entity* ent)
    
     return ent->entityPosition;
 }
+
+OE_LIBRARY_EXPORT inline void OE_LIB_ENTITY_WARP_TO_POSITION(Entity* entity, vec4f* pos)
+{
+    if (entity == nullptr)
+        return;
+
+    entity->WarpToPosition(*pos);
+}

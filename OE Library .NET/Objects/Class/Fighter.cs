@@ -22,20 +22,14 @@ namespace OELibrary
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_FIGHTER_GETTER_INDEX", CallingConvention = CallingConvention.Cdecl)]
         internal static extern int OELib_Fighter_Getter_Index(IntPtr fighter);
 
+        [DllImport("OE Library.dll", EntryPoint = "OE_LIB_FIGHTER_GETTER_FUID", CallingConvention = CallingConvention.Cdecl)]
+        internal static extern int OELib_Fighter_Getter_FUID(IntPtr fighter);
+
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_FIGHTER_GETTER_INPUT_FLAGS", CallingConvention = CallingConvention.Cdecl)]
         internal static extern int OELib_Fighter_Getter_InputFlags(IntPtr fighter);
 
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_FIGHTER_SETTER_INPUT_FLAGS", CallingConvention = CallingConvention.Cdecl)]
         internal static extern void OELib_Fighter_Setter_InputFlags(IntPtr fighter, int flags);
-
-
-
-        protected override void Precache()
-        {
-            base.Precache();
-        }
-
-
         public FighterBattleStatus BattleStatus
         {
             get
@@ -58,13 +52,23 @@ namespace OELibrary
             }
         }
 
+        //Deprecated, redirects to Human.GetFighterIndex
         public int Index
         {
             get
             {
-                return OELib_Fighter_Getter_Index(Pointer);
+                return GetFighterIndex();
             }
         }
+
+        public int FUID
+        {
+            get
+            {
+                return OELib_Fighter_Getter_FUID(Pointer);
+            }
+        }
+
         public int InputFlags
         {
             get

@@ -5,6 +5,9 @@
 class EntityBase : public OEBase
 {
 public:
+	virtual void Func1();
+	virtual void Func2();
+
 	char pad_0020[32]; //0x0020
 	int32_t UID; //0x0040
 	char pad_0044[4]; //0x0044

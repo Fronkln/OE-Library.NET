@@ -1,4 +1,5 @@
-﻿using System;
+﻿using OELibrary.Unsafe;
+using System;
 using System.Collections.Generic;
 using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
@@ -72,12 +73,15 @@ namespace OELibrary
 
         [DllImport("OE Library.dll", EntryPoint = "OE_REGISTER_JOB", CallingConvention = CallingConvention.Cdecl)]
         internal static extern void OELib_RegisterJob(IntPtr deleg, uint type, uint priority);
+        [DllImport("OE Library.dll", EntryPoint = "OE_SHOW_CURSOR", CallingConvention = CallingConvention.Cdecl)]
+        public static extern void ShowCursor(bool show);
 
         [DllImport("user32.dll")]
         private static extern short GetAsyncKeyState(int vKey);
 
         private static bool m_isYK1;
         private static bool m_isY0DC;
+        private static bool m_isYK1R;
 
 
 
@@ -108,9 +112,14 @@ namespace OELibrary
             return m_isYK1;
         }
 
+        public static bool IsYK1orYK1R()
+        {
+            return m_isYK1 || m_isYK1R;
+        }
+
         public static bool IsY0()
         {
-            return !m_isYK1 && !m_isY0DC;
+            return !m_isYK1 && !m_isYK1R && !m_isY0DC;
         }
 
         public static bool IsY0or0DC()
@@ -123,10 +132,21 @@ namespace OELibrary
             return m_isY0DC;
         }
 
+        public static bool IsYK1R()
+        {
+            return m_isYK1R;
+        }
+
+        public static bool IsNextGen()
+        {
+            return m_isY0DC || m_isYK1R;
+        }
+
         internal static void Init()
         {
-            m_isYK1 = Unsafe.CPP.PatternSearch("50 75 72 63 68 61 73 65 20 74 68 65 20 59 61 6B 75 7A 61 20 30 20 50 6C 61 79 53 74 61 74 69 6F 6E 3F 56 69 74 61 20 47 61 6D 65 20 50 61 63 6B") == IntPtr.Zero;
-            m_isY0DC = !m_isYK1 && Unsafe.CPP.PatternSearch("48 89 44 24 20 48 8B D5 48 8B 0D ? ? ? ?") == IntPtr.Zero;
+            m_isYK1 = CPP.PatternSearch("50 75 72 63 68 61 73 65 20 74 68 65 20 59 61 6B 75 7A 61 20 30 20 50 6C 61 79 53 74 61 74 69 6F 6E 3F 56 69 74 61 20 47 61 6D 65 20 50 61 63 6B") == IntPtr.Zero;
+            m_isY0DC = !m_isYK1 && CPP.PatternSearch("48 89 44 24 20 48 8B D5 48 8B 0D ? ? ? ?") == IntPtr.Zero;
+            m_isYK1R = !m_isYK1 && !m_isY0DC && CPP.PatternSearch("BA ? ? ? ? B9 ? ? ? ? E8 ? ? ? ? 48 8B D8 48 8D 4C 24 ? E8 ? ? ? ? 90 48 89 5C 24 ? 48 85 DB 74 ? 44 8B CE") != IntPtr.Zero;
         }
 
         public static Player GetPlayer()

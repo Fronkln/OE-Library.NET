@@ -6,11 +6,28 @@ class HumanMotion;
 #pragma pack(push, 1)
 class Human : public RenderableEntity
 {
-	typedef void(__fastcall* _WarpToPosition)(void* thisPtr, vec4f* pos);
-
-	static _WarpToPosition ASM_WarpToPosition;
-
 public:
+	virtual void Func51();
+	virtual void Func52();
+	virtual void Func53();
+	virtual void Func54();
+	virtual void Func55();
+	virtual void Func56();
+	virtual void Func57();
+	virtual void Func58();
+	virtual void Func59();
+	virtual void Func60();
+	virtual void Func61();
+	virtual void Func62();
+	virtual void Func63();
+	virtual void Func64();
+	virtual void Func65();
+	virtual void Func66();
+	virtual bool IsPlayer();
+	virtual void Func68();
+	virtual void Func69();
+	virtual int GetFighterIndex();
+
 	char pad_00E0[32]; //0x00E0
 	vec4f N00000674; //0x0100
 	int32_t N00000676; //0x0110
@@ -28,11 +45,5 @@ public:
 	char pad_01F8[72]; //0x01F8
 	vec4f humanPos2; //0x0240
 	char pad_0250[4]; //0x0250
-
-
-	void WarpToPosition(vec4f* pos)
-	{
-		ASM_WarpToPosition(this, pos);
-	}
 }; //Size: 0x0254
 #pragma pack(pop)

@@ -12,6 +12,7 @@
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
+    <LangVersion>9.0</LangVersion>
     <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'YK1 Debug|AnyCPU' ">
@@ -22,6 +23,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'YK1 Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -30,6 +32,7 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'YK1 Debug|x64' ">
     <DebugSymbols>true</DebugSymbols>
@@ -39,6 +42,7 @@
     <PlatformTarget>x64</PlatformTarget>
     <LangVersion>7.3</LangVersion>
     <ErrorReport>prompt</ErrorReport>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'YK1 Release|x64' ">
     <OutputPath>bin\x64\Release\</OutputPath>
@@ -48,6 +52,7 @@
     <PlatformTarget>x64</PlatformTarget>
     <LangVersion>7.3</LangVersion>
     <ErrorReport>prompt</ErrorReport>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <PropertyGroup>
     <StartupObject />
@@ -61,6 +66,7 @@
     <LangVersion>7.3</LangVersion>
     <ErrorReport>prompt</ErrorReport>
     <Prefer32Bit>true</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Y0 Release|x64'">
     <OutputPath>bin\x64\Y0 Release\</OutputPath>
@@ -72,6 +78,7 @@
     <ErrorReport>prompt</ErrorReport>
     <Prefer32Bit>true</Prefer32Bit>
     <WarningLevel>3</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Y0 Debug|AnyCPU'">
     <OutputPath>bin\Y0 Debug\</OutputPath>
@@ -82,6 +89,7 @@
     <LangVersion>7.3</LangVersion>
     <ErrorReport>prompt</ErrorReport>
     <Prefer32Bit>true</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Y0 Debug|x64'">
     <OutputPath>bin\x64\Y0 Debug\</OutputPath>
@@ -92,6 +100,7 @@
     <LangVersion>7.3</LangVersion>
     <ErrorReport>prompt</ErrorReport>
     <Prefer32Bit>true</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Y0DC Debug|AnyCPU'">
     <OutputPath>bin\Y0DC Debug\</OutputPath>
@@ -102,6 +111,7 @@
     <LangVersion>7.3</LangVersion>
     <ErrorReport>prompt</ErrorReport>
     <Prefer32Bit>true</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Y0DC Debug|x64'">
     <OutputPath>bin\x64\Y0DC Debug\</OutputPath>
@@ -112,6 +122,7 @@
     <LangVersion>7.3</LangVersion>
     <ErrorReport>prompt</ErrorReport>
     <Prefer32Bit>true</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -130,14 +141,18 @@
     <Compile Include="Library\OEMod.cs" />
     <Compile Include="Library\OEModAttribute.cs" />
     <Compile Include="ModLoader.cs" />
-    <Compile Include="Objects\Class\ActionCameraManager.cs" />
-    <Compile Include="Objects\Class\ActionFighterManager.cs" />
+    <Compile Include="NativeFunctions\NativeFunction.cs" />
+    <Compile Include="NativeFunctions\PhysicsNativeFunctions.cs" />
+    <Compile Include="Objects\Class\Action\ActionCameraManager.cs" />
+    <Compile Include="Objects\Class\Action\ActionBattleManager.cs" />
+    <Compile Include="Objects\Class\Action\ActionFighterManager.cs" />
     <Compile Include="Extensions.cs" />
     <Compile Include="Library.cs" />
-    <Compile Include="Objects\Class\ActionHActCHPManager.cs" />
-    <Compile Include="Objects\Class\ActionInputManager.cs" />
-    <Compile Include="Objects\Class\ActionManager.cs" />
-    <Compile Include="Objects\Class\ActionCCCManager.cs" />
+    <Compile Include="Objects\Class\Action\ActionHActCHPManager.cs" />
+    <Compile Include="Objects\Class\Action\ActionInputManager.cs" />
+    <Compile Include="Objects\Class\Action\ActionManager.cs" />
+    <Compile Include="Objects\Class\Action\ActionCCCManager.cs" />
+    <Compile Include="Objects\Class\Action\ActionMotionManager.cs" />
     <Compile Include="Objects\Class\CameraBase.cs" />
     <Compile Include="Objects\Class\Entity.cs" />
     <Compile Include="Objects\Class\EntityBase.cs" />
@@ -158,10 +173,13 @@
     <Compile Include="Objects\Class\Save.cs" />
     <Compile Include="Objects\Class\SequenceManager.cs" />
     <Compile Include="Objects\Class\UnmanagedObject.cs" />
+    <Compile Include="Objects\Class\UnmanagedVirtualObject.cs" />
+    <Compile Include="Objects\Enum\BattlePhase.cs" />
     <Compile Include="Objects\Enum\HActReplaceType.cs" />
     <Compile Include="Objects\Enum\JobPhase.cs" />
     <Compile Include="Objects\Enum\NPCType.cs" />
     <Compile Include="Objects\Enum\VirtualKey.cs" />
+    <Compile Include="Objects\ScenarioManager.cs" />
     <Compile Include="Objects\Struct\FighterBattleStatus.cs" />
     <Compile Include="Objects\Struct\ChecksumString.cs" />
     <Compile Include="Objects\Struct\DisposeInfo.cs" />
@@ -176,6 +194,7 @@
     <Compile Include="Objects\Task\OETaskTime.cs" />
     <Compile Include="OE.cs" />
     <Compile Include="Parless.cs" />
+    <Compile Include="Physics.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Utils\InternalMath.cs" />
   </ItemGroup>
@@ -190,8 +209,7 @@
     <PostBuildEvent>copy /Y "$(TargetDir)$(TargetName).exe" "H:\steamapps2\steamapps\common\Yakuza Kiwami\media\$(TargetName).dll"</PostBuildEvent>
   </PropertyGroup>
   <PropertyGroup>
-    <PostBuildEvent>copy /Y "$(TargetDir)$(TargetName).exe" "E:\SteamLibrary\steamapps\common\Yakuza Kiwami\media\srmm-libs\ae8ee30b-f8f7-4b12-92a9-19093a1190f7\OELib\$(TargetName).dll"
-copy /Y "$(TargetDir)$(TargetName).exe" "E:\SteamLibrary\steamapps\common\Yakuza 0\media\srmm-libs\ae8ee30b-f8f7-4b12-92a9-19093a1190f7\OELib\$(TargetName).dll"</PostBuildEvent>
+    <PostBuildEvent>copy /Y "$(TargetDir)$(TargetName).exe" "C:\Program Files (x86)\Steam\steamapps\common\Yakuza Kiwami\media\srmm-libs\ae8ee30b-f8f7-4b12-92a9-19093a1190f7\OELib\$(TargetName).dll"</PostBuildEvent>
   </PropertyGroup>
   <PropertyGroup>
     <PreBuildEvent>

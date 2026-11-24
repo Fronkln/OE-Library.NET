@@ -8,20 +8,16 @@ namespace OELibrary
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_HUMAN_GETTER_MOTION", CallingConvention = CallingConvention.Cdecl)]
         internal static extern IntPtr OELib_Human_GetMotion(IntPtr ent);
 
-        [DllImport("OE Library.dll", EntryPoint = "OE_LIB_HUMAN_WARP_TO_POSITION", CallingConvention = CallingConvention.Cdecl)]
-        internal static extern void OELib_Human_WarpToPosition(IntPtr ent, Vector3 pos);
+        [DllImport("OE Library.dll", EntryPoint = "OE_LIB_HUMAN_IS_PLAYER", CallingConvention = CallingConvention.Cdecl)]
+        [return:MarshalAs(UnmanagedType.U1)]
+        internal static extern bool OELib_Human_IsPlayer(IntPtr ent);
 
+        [DllImport("OE Library.dll", EntryPoint = "OE_LIB_HUMAN_GET_FIGHTER_INDEX", CallingConvention = CallingConvention.Cdecl)]
+        internal static extern int OELib_Human_GetFighterIndex(IntPtr ent);
 
         public HumanMotion Motion { get { return new HumanMotion() { Pointer = OELib_Human_GetMotion(Pointer) }; } }
-
-        protected override void Precache()
-        {
-            base.Precache();
-        }
-
-        public void WarpToPosition(Vector3 position)
-        {
-            OELib_Human_WarpToPosition(Pointer, position);
-        }
+        public bool IsPlayer() => OELib_Human_IsPlayer(Pointer);
+        public int GetFighterIndex() => OELib_Human_GetFighterIndex(Pointer);
+        public bool IsFighter() => GetFighterIndex() != -1;
     }
 }

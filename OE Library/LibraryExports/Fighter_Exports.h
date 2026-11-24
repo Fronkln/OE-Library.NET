@@ -116,6 +116,14 @@ extern "C"
 			return fighter->fighterIndex;
 	}
 
+	OE_LIBRARY_EXPORT  inline int OE_LIB_FIGHTER_GETTER_FUID(Fighter* fighter)
+	{
+		if (fighter == nullptr)
+			return -1;
+		else
+			return fighter->disposeInfo.fighterUID;
+	}
+
 	OE_LIBRARY_EXPORT  inline int OE_LIB_FIGHTER_GETTER_INPUT_FLAGS(Fighter* fighter)
 	{
 		if (fighter == nullptr)

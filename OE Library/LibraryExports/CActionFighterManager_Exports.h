@@ -139,3 +139,13 @@ OE_LIBRARY_EXPORT inline void OE_LIB_ACTIONFIGHTERMANAGER_SET_PLAYER(int idx)
 
 	fman->playerIdx = idx;
 }
+
+OE_LIBRARY_EXPORT inline void OE_LIB_ACTIONFIGHTERMANAGER_ALLOW_FIGHTER_INPUT_UPDATE(bool allow)
+{
+	CActionFighterManager* fman = *OEStatics::ActionFighterManager;
+
+	if (fman == nullptr)
+		return;
+
+	fman->disableFighterInputUpdate = !allow;
+}

@@ -25,8 +25,10 @@ public:
 	char pad_0450[56]; //0x0450
 	int32_t N000003A7; //0x0488
 	char pad_048C[244]; //0x048C
-	int32_t playerIdx; //0x0580
-	char pad_0584[68]; //0x0584
+    int32_t playerIdx; //0x0580
+    char pad_0584[12]; //0x0584
+    int32_t disableFighterInputUpdate; //0x0590
+    char pad_0594[52]; //0x0594
 
     static _AddDisposeForSpawn ASM_AddDisposeForSpawn;
     static _ProcessDisposeQueue ASM_ProcessDisposeQueue;

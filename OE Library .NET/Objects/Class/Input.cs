@@ -11,7 +11,13 @@ namespace OELibrary
         public static IntPtr GetRawData(int slot)
         {
             IntPtr addr = OELib_Input_RawAddress();
-            int size = OE.IsYK1() ? 856 : 848;
+
+            int size;
+
+            if (!OE.IsY0DC())
+                size = OE.IsYK1() ? 856 : 848;
+            else
+                size = 400;
 
 
             addr = addr + (slot * size);

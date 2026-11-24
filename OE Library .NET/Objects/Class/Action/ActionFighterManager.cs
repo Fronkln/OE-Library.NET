@@ -38,6 +38,9 @@ namespace OELibrary
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_CACTIONFIGHTERMANAGER_ADD_DISPOSE_FOR_SPAWN", CallingConvention = CallingConvention.Cdecl)]
         internal static extern int OELib_ActionFighterManager_AddDisposeForSpawn(IntPtr inf);
 
+        [DllImport("OE Library.dll", EntryPoint = "OE_LIB_ACTIONFIGHTERMANAGER_ALLOW_FIGHTER_INPUT_UPDATE", CallingConvention = CallingConvention.Cdecl)]
+        public static extern void AllowFighterInputUpdate(bool allow);
+
         public static Fighter Player { get { return new Fighter() { Pointer = OELib_ActionFighterManager_GetPlayer() }; } }
 
         public static Fighter GetFighterByIndex(int index)

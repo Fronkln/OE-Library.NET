@@ -61,13 +61,13 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='YK1 Debug|Win32'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Y0DC Debug|Win32'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='YK1 Release|Win32'" Label="Configuration">
@@ -80,34 +80,34 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Y0 Debug|Win32'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Y0 Release|Win32'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Y0DC Release|Win32'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='YK1 Debug|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Y0DC Debug|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='YK1 Release|x64'" Label="Configuration">
@@ -120,21 +120,21 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Y0 Debug|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Y0 Release|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Y0DC Release|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
@@ -349,6 +349,7 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)RE;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -356,7 +357,7 @@
       <EnableUAC>false</EnableUAC>
     </Link>
     <PostBuildEvent>
-      <Command>copy /Y "$(TargetDir)$(ProjectName).dll" "E:\SteamLibrary\steamapps\common\Yakuza Kiwami\media\srmm-libs\ae8ee30b-f8f7-4b12-92a9-19093a1190f7\OELib\$(ProjectName).dll"</Command>
+      <Command>copy /Y "$(TargetDir)$(ProjectName).dll" "C:\Program Files (x86)\Steam\steamapps\common\Yakuza Kiwami\media\srmm-libs\ae8ee30b-f8f7-4b12-92a9-19093a1190f7\OELib\$(ProjectName).dll"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Y0DC Debug|x64'">
@@ -368,6 +369,7 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)RE;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -390,6 +392,7 @@
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
       <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)RE;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -399,7 +402,7 @@
       <EnableUAC>false</EnableUAC>
     </Link>
     <PostBuildEvent>
-      <Command>copy /Y "$(TargetDir)$(ProjectName).dll" "E:\SteamLibrary\steamapps\common\Yakuza Kiwami\media\srmm-libs\ae8ee30b-f8f7-4b12-92a9-19093a1190f7\OELib\$(ProjectName).dll"</Command>
+      <Command>copy /Y "$(TargetDir)$(ProjectName).dll" "C:\Program Files (x86)\Steam\steamapps\common\Yakuza Kiwami\media\srmm-libs\ae8ee30b-f8f7-4b12-92a9-19093a1190f7\OELib\$(ProjectName).dll"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Y0 Debug|x64'">
@@ -418,6 +421,7 @@
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -441,6 +445,7 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)RE;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -464,6 +469,7 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)RE;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -480,19 +486,27 @@
     <ClInclude Include="buffer.h" />
     <ClInclude Include="LibraryExports\CActInputManager_Exports.h" />
     <ClInclude Include="LibraryExports\CActionCameraManager_Exports.h" />
+    <ClInclude Include="LibraryExports\CActionCtrlTypeManager_Exports.h" />
     <ClInclude Include="LibraryExports\CActionFighterManager_Exports.h" />
     <ClInclude Include="defines.h" />
     <ClInclude Include="LibraryExports\CActionHActCHPManager_Exports.h" />
     <ClInclude Include="LibraryExports\CActionManager_Exports.h" />
+    <ClInclude Include="LibraryExports\CActionMotionManager_Exports.h" />
     <ClInclude Include="LibraryExports\CActionReactorManager_Exports.h" />
     <ClInclude Include="LibraryExports\CCameraBase_Exports.h" />
     <ClInclude Include="LibraryExports\CInputDeviceListener_Exports.h" />
     <ClInclude Include="LibraryExports\CParticleManager_Exports.h" />
+    <ClInclude Include="LibraryExports\CScenarioManager_Exports.h" />
     <ClInclude Include="LibraryExports\Input_Exports.h" />
+    <ClInclude Include="LibraryExports\physics_exports.h" />
     <ClInclude Include="LibraryExports\Player_Exports.h" />
+    <ClInclude Include="memory.h" />
     <ClInclude Include="RE\Class\CActionCameraManager.h" />
     <ClInclude Include="RE\Class\CActionCCCManager.h" />
+    <ClInclude Include="RE\Class\CActionCtrlTypeManager.h" />
+    <ClInclude Include="RE\Class\CActionMotionManager.h" />
     <ClInclude Include="RE\Class\CCameraBase.h" />
+    <ClInclude Include="RE\Class\CFileBase.h" />
     <ClInclude Include="RE\Class\CParticleManager.h" />
     <ClInclude Include="LibraryExports\CSequenceManager_Exports.h" />
     <ClInclude Include="LibraryExports\EntityMotion_Exports.h" />
@@ -514,6 +528,7 @@
     <ClInclude Include="RE\Class\CActionManager.h" />
     <ClInclude Include="RE\Class\CActionReactorManager.h" />
     <ClInclude Include="RE\Class\CInputDeviceListener.h" />
+    <ClInclude Include="RE\Class\CScenarioManager.h" />
     <ClInclude Include="RE\Class\CSequenceManager.h" />
     <ClInclude Include="RE\Class\Entity.h" />
     <ClInclude Include="RE\Class\EntityBase.h" />
@@ -526,6 +541,7 @@
     <ClInclude Include="RE\Class\Motion\UnkMotionClass1.h" />
     <ClInclude Include="RE\Class\OE.h" />
     <ClInclude Include="RE\Class\OEBase.h" />
+    <ClInclude Include="RE\Class\physics.h" />
     <ClInclude Include="RE\Class\Player.h" />
     <ClInclude Include="RE\Class\RenderableEntity.h" />
     <ClInclude Include="RE\Struct\DisposeInfo.h" />
@@ -537,19 +553,23 @@
   <ItemGroup>
     <ClCompile Include="buffer.cpp" />
     <ClCompile Include="LibraryExports\CActionCCCManager_Exports.cpp" />
+    <ClCompile Include="memory.cpp" />
     <ClCompile Include="OEStatics.cpp" />
     <ClCompile Include="RE\Class\CActInputDeviceManager.cpp" />
     <ClCompile Include="RE\Class\CActionFighterManager.cpp" />
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="LibraryExports\Exports.cpp" />
+    <ClCompile Include="RE\Class\CActionMotionManager.cpp" />
     <ClCompile Include="RE\Class\CActionReactorManager.cpp" />
     <ClCompile Include="RE\Class\CParticleManager.cpp" />
+    <ClCompile Include="RE\Class\CScenarioManager.cpp" />
     <ClCompile Include="RE\Class\Entity.cpp" />
     <ClCompile Include="RE\Class\FighterMode.cpp" />
     <ClCompile Include="RE\Class\Human.cpp" />
     <ClCompile Include="RE\Class\Input.cpp" />
     <ClCompile Include="RE\Class\Motion\HumanMotion.cpp" />
     <ClCompile Include="RE\Class\OE.cpp" />
+    <ClCompile Include="RE\Class\physics.cpp" />
     <ClCompile Include="RE\Class\Player.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

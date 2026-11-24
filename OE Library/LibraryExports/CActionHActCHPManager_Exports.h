@@ -1,5 +1,4 @@
 #pragma once
-#pragma once
 #include "defines.h"
 #include "OEStatics.h"
 #include "Class/CActionHActCHPManager.h"

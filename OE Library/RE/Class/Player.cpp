@@ -12,6 +12,7 @@ Player::_GetID Player::ASM_GetID = (Player::_GetID)(0x0);
 
 #if Y0 || YK1
 Player::_UpdateStyleEffect Player::ASM_UpdateStyleEffect = (Player::_UpdateStyleEffect)(Memory::ReadCall2(PatternScan("E8 ? ? ? ? 48 8B CB E8 ? ? ? ? F3 0F 10 3D ? ? ? ? F3 44 0F 10 0D ? ? ? ?")));
+Player::_ChangeStyle Player::ASM_ChangeStyle = (Player::_ChangeStyle)(Memory::ReadCall2(PatternScan("E8 ? ? ? ? 48 8B 86 ? ? ? ? 33 D2 48 8B 98 ")));
 #endif
 
 #if Y0DC

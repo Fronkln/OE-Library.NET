@@ -36,6 +36,9 @@
     <ClInclude Include="RE\Class\Entity.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="RE\Class\Enemy.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="RE\Class\Fighter.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -91,6 +94,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="LibraryExports\CActInputManager_Exports.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="LibraryExports\Enemy_Exports.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="LibraryExports\Fighter_Exports.h">
@@ -213,6 +219,18 @@
     <ClInclude Include="LibraryExports\CActionCtrlTypeManager_Exports.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="RE\Class\CActEntityManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="LibraryExports\CActEntityManager_Exports.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RE\Class\CEnemyManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="LibraryExports\CEnemyManager_Exports.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
@@ -237,6 +255,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="RE\Class\OE.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RE\Class\Enemy.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="RE\Class\FighterMode.cpp">
@@ -273,6 +294,18 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="RE\Class\CActionMotionManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RE\Class\CActionHActCHPManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RE\Class\CActEntityManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RE\Class\Fighter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RE\Class\CEnemyManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

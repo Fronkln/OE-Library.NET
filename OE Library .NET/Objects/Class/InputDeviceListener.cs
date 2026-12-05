@@ -24,5 +24,10 @@ namespace OELibrary
         {
             Y5Lib_InputDeviceListener_Setter_Slot(Pointer, inputSlot.Pointer);
         }
+
+        public void SetSlot(int inputSlotIndex)
+        {
+            Y5Lib_InputDeviceListener_Setter_Slot(Pointer, ActionInputManager.GetInputDeviceSlot(inputSlotIndex).Pointer);
+        }
     }
 }

@@ -20,7 +20,7 @@ public:
     }
 };
 
-class checksum_string
+class pxd_hash
 {
 public:
 	uint16_t checksum; //0x0000

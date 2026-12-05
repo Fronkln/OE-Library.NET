@@ -43,5 +43,50 @@ public:
 	void* unknownPointer; //0x3278
 	class FighterModeManager* fighterModeManager; //0x3280
 	char pad_3288[32]; //0x3288
+
+	virtual void Func71();
+	virtual void Func72();
+	virtual void Func73();
+	virtual void Func74();
+	virtual void Func75();
+	virtual void Func76();
+	virtual void Func77();
+	virtual void Func78();
+	virtual void Func79();
+	virtual void Func80();
+	virtual void Func81();
+	virtual void Func82();
+	virtual void Func83();
+	virtual void Func84();
+	virtual void Func85();
+	virtual void Func86();
+	virtual void Func87();
+	virtual void Func88();
+	virtual void Func89();
+	virtual void Func90();
+	virtual void Func91();
+	virtual void Func92();
+	virtual void Func93();
+	virtual void Func94();
+	virtual void Func95();
+	virtual void Func96();
+	virtual void Func97();
+	virtual void Func98();
+	virtual void Func99();
+	virtual void Func100();
+	virtual void Func101();
+	virtual void Func102();
+	virtual void Func103();
+	virtual void Func104();
+	virtual void Func105();
+	virtual void Func106();
+	virtual void Func107();
+	virtual void Func108();
+	virtual bool IsEnemy();
+	virtual bool IsNpc();
+
+	bool IsDead();
+	float GetHealthPercentage();
+	void EquipReactor(int handID, int reactorID);
 }; //Size: 0x32A8
 #pragma pack(pop)

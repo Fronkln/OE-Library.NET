@@ -2,8 +2,8 @@
 class FighterBattleStatus
 {
 public:
-	char pad_0000[20]; //0x0000
-	int32_t CurrentHealth; //0x0016
+	char pad_0000[22]; //0x0000
+	int16_t CurrentHealth; //0x0016
 	int32_t MaxHealth; //0x0018
 	float CurrentHeat; //0x001C
 	int16_t N0000669D; //0x0020

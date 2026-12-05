@@ -44,7 +44,7 @@ public:
 	class CHPTarget chpTargets[63]; //0x0168
 	int32_t chpTargetsCount; //0x0360
 	char pad_0364[12]; //0x0364
-	class checksum_string uniqueHActsPlayed[32]; //0x0370
+	class pxd_hash uniqueHActsPlayed[32]; //0x0370
 	char pad_0770[40]; //0x0770
 	int32_t uniqueHActsPlayedCount; //0x0798
 	char pad_079C[20]; //0x079C
@@ -60,12 +60,15 @@ public:
 #else
 	char pad_07E4[4]; //0x07E4
 #endif
-	class checksum_string currentHAct; //0x07E8
+	class pxd_hash currentHAct; //0x07E8
 	char pad_0808[72]; //0x0808
 	Matrix4x4 matrix; //0x0850
 	char pad_0890[32]; //0x0890
 	class HActRegister characterRegisters[32]; //0x08B0
 	char pad_12B0[3496]; //0x12B0
+	
+
+	static bool IsHActBusy();
 }; //Size: 0x2058
 #else
 class CActionHActCHPManager : public CActionBase
@@ -75,7 +78,7 @@ public:
 	class CHPTarget chpTargets[63]; //0x0168
 	int32_t chpTargetsCount; //0x0360
 	char pad_0364[12]; //0x0364
-	class checksum_string uniqueHActsPlayed[32]; //0x0370
+	class pxd_hash uniqueHActsPlayed[32]; //0x0370
 	char pad_0770[40]; //0x0770
 	int32_t uniqueHActsPlayedCount; //0x0798
 	char pad_079C[20]; //0x079C
@@ -83,7 +86,7 @@ public:
 	char pad_07B8[40]; //0x07B8
 	int32_t hactID; //0x07E0
 	char pad_07E4[4]; //0x07E4
-	class checksum_string currentHAct; //0x07E8
+	class pxd_hash currentHAct; //0x07E8
 	char pad_0808[40]; //0x0808
 	Matrix4x4 matrix; //0x0830
 	char pad_0870[40]; //0x0870

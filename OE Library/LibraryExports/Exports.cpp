@@ -3,6 +3,7 @@
 #include "CCameraBase_Exports.h"
 #include "Human_Exports.h"
 #include "Fighter_Exports.h"
+#include "Enemy_Exports.h"
 #include "Player_Exports.h"
 #include "FighterMode_Exports.h"
 #include "CActionManager_Exports.h"
@@ -17,6 +18,8 @@
 #include "CParticleManager_Exports.h"
 #include "CActionMotionManager_Exports.h"
 #include "CActionCtrlTypeManager_Exports.h"
+#include "CActEntityManager_Exports.h"
+#include "CEnemyManager_Exports.h"
 
 #include "EntityMotion_Exports.h"
 #include "HumanMotion_Exports.h"

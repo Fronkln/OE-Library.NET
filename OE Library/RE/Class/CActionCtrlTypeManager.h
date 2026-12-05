@@ -6,7 +6,7 @@ class CActionBattleManager : public CActionBase
 {
 public:
 	char pad_0160[16]; //0x0160
-	class checksum_string battleStartHAct; //0x0170
+	class pxd_hash battleStartHAct; //0x0170
 	Matrix4x4 startPosition; //0x0190
 	char pad_01D0[40]; //0x01D0
 	int32_t startType; //0x01F8

@@ -31,5 +31,6 @@ OE_LIBRARY_EXPORT inline void OE_LIB_ENTITY_WARP_TO_POSITION(Entity* entity, vec
     if (entity == nullptr)
         return;
 
-    entity->WarpToPosition(*pos);
+	vec4f poss = *pos;
+    entity->WarpToPosition(poss);
 }

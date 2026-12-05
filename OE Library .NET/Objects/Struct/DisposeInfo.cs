@@ -10,7 +10,7 @@ namespace OELibrary
         [FieldOffset(0)]
         public Vector4 spawnPosition; //0x0000
         [FieldOffset(0x10)]
-        public ChecksumString model; //0x0010
+        public PXDHash model; //0x0010
         [FieldOffset(0x38)]
         public int fighterUID; //0x38
         [FieldOffset(0x3C)]

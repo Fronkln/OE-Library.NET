@@ -114,9 +114,9 @@ namespace OELibrary
             return ids.ToArray();
         }
 
-        public static Fighter[] GetEnemies()
+        public static Enemy[] GetEnemies()
         {
-            List<Fighter> fighters = new List<Fighter>();
+            List<Enemy> fighters = new List<Enemy>();
 
             for (int i = 0; i < 64; i++)
                 if (IsFighterPresent(i))
@@ -125,7 +125,7 @@ namespace OELibrary
                     var dispose = fighter.Dispose;
 
                     if (dispose.npcType != NPCType.Player && dispose.npcType != NPCType.Npc)
-                        fighters.Add(fighter);
+                        fighters.Add(new Enemy() { Pointer = fighter.Pointer });
                 }
 
             return fighters.ToArray();

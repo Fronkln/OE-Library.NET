@@ -5,7 +5,7 @@ namespace OELibrary
 {
 
     [StructLayout(LayoutKind.Sequential, Size = 32)]
-    public struct ChecksumString
+    public struct PXDHash
     {
         ushort checksum; //0x0000
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 30)]
@@ -27,6 +27,14 @@ namespace OELibrary
 
             for (int i = 0; i < len; i++)
                 str[i] = valChar[i];
+        }
+
+        public static implicit operator PXDHash(string str)
+        {
+            PXDHash hash = new PXDHash();
+            hash.Set(str);
+
+            return hash;
         }
     }
 }

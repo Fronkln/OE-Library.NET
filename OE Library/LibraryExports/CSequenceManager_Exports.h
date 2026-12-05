@@ -26,6 +26,16 @@ extern "C"
         return seqMan->missionData->stageID;
     }
 
+    OE_LIBRARY_EXPORT inline int OE_LIB_SEQUENCEMANAGER_GETTER_CURRENT_SCENARIO()
+    {
+        CSequenceManager* seqMan = *OEStatics::SequenceManager;
+
+        if (seqMan == nullptr)
+            return -1;
+
+        return seqMan->missionData->scenarioID;
+    }
+
     OE_LIBRARY_EXPORT inline unsigned int OE_LIB_SEQUENCEMANAGER_GETTER_CURRENT_MISSION_STATE()
     {
         CSequenceManager* seqMan = *OEStatics::SequenceManager;

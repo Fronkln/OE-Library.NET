@@ -145,6 +145,7 @@
     <Compile Include="NativeFunctions\PhysicsNativeFunctions.cs" />
     <Compile Include="Objects\Class\Action\ActionCameraManager.cs" />
     <Compile Include="Objects\Class\Action\ActionBattleManager.cs" />
+    <Compile Include="Objects\Class\Action\ActionEntityManager.cs" />
     <Compile Include="Objects\Class\Action\ActionFighterManager.cs" />
     <Compile Include="Extensions.cs" />
     <Compile Include="Library.cs" />
@@ -153,7 +154,9 @@
     <Compile Include="Objects\Class\Action\ActionManager.cs" />
     <Compile Include="Objects\Class\Action\ActionCCCManager.cs" />
     <Compile Include="Objects\Class\Action\ActionMotionManager.cs" />
+    <Compile Include="Objects\Class\Action\EnemyManager.cs" />
     <Compile Include="Objects\Class\CameraBase.cs" />
+    <Compile Include="Objects\Class\Enemy.cs" />
     <Compile Include="Objects\Class\Entity.cs" />
     <Compile Include="Objects\Class\EntityBase.cs" />
     <Compile Include="Objects\Class\Fighter.cs" />
@@ -175,13 +178,16 @@
     <Compile Include="Objects\Class\UnmanagedObject.cs" />
     <Compile Include="Objects\Class\UnmanagedVirtualObject.cs" />
     <Compile Include="Objects\Enum\BattlePhase.cs" />
+    <Compile Include="Objects\Enum\EntityModuleID.cs" />
+    <Compile Include="Objects\Enum\EquipHandID.cs" />
     <Compile Include="Objects\Enum\HActReplaceType.cs" />
     <Compile Include="Objects\Enum\JobPhase.cs" />
+    <Compile Include="Objects\Enum\MissionID.cs" />
     <Compile Include="Objects\Enum\NPCType.cs" />
     <Compile Include="Objects\Enum\VirtualKey.cs" />
     <Compile Include="Objects\ScenarioManager.cs" />
     <Compile Include="Objects\Struct\FighterBattleStatus.cs" />
-    <Compile Include="Objects\Struct\ChecksumString.cs" />
+    <Compile Include="Objects\Struct\PXDHash.cs" />
     <Compile Include="Objects\Struct\DisposeInfo.cs" />
     <Compile Include="Objects\Struct\FixedString32.cs" />
     <Compile Include="Objects\Struct\HActReplace.cs" />

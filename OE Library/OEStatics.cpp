@@ -11,3 +11,4 @@ CActionParticleManager** OEStatics::ActionParticleManager = 0;
 CActionCCCManager** OEStatics::ActionCCCManager = 0;
 CActionMotionManager** OEStatics::ActionMotionManager = 0;
 CActionBattleManager** OEStatics::ActionCtrlTypeManager = 0;
+CActEntityManager** OEStatics::ActionEntityManager = 0;

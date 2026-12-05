@@ -5,6 +5,11 @@
 
 extern "C"
 {
+	OE_LIBRARY_EXPORT inline bool OE_LIB_HACTCHPMANAGER_IS_HACT_BUSY()
+	{
+		return CActionHActCHPManager::IsHActBusy();
+	}
+
 	OE_LIBRARY_EXPORT inline const char* OE_LIB_HACTCHPMANAGER_GET_CURRENT()
 	{
 		CActionHActCHPManager* chpMan = *OEStatics::ActionHActCHPManager;

@@ -124,7 +124,7 @@ namespace OELibrary
 
         public static bool IsY0or0DC()
         {
-            return !m_isYK1;
+            return !m_isYK1 && !m_isYK1R;
         }
 
         public static bool IsY0DC()

@@ -484,6 +484,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="buffer.h" />
+    <ClInclude Include="LibraryExports\CActEntityManager_Exports.h" />
     <ClInclude Include="LibraryExports\CActInputManager_Exports.h" />
     <ClInclude Include="LibraryExports\CActionCameraManager_Exports.h" />
     <ClInclude Include="LibraryExports\CActionCtrlTypeManager_Exports.h" />
@@ -494,6 +495,7 @@
     <ClInclude Include="LibraryExports\CActionMotionManager_Exports.h" />
     <ClInclude Include="LibraryExports\CActionReactorManager_Exports.h" />
     <ClInclude Include="LibraryExports\CCameraBase_Exports.h" />
+    <ClInclude Include="LibraryExports\CEnemyManager_Exports.h" />
     <ClInclude Include="LibraryExports\CInputDeviceListener_Exports.h" />
     <ClInclude Include="LibraryExports\CParticleManager_Exports.h" />
     <ClInclude Include="LibraryExports\CScenarioManager_Exports.h" />
@@ -501,17 +503,20 @@
     <ClInclude Include="LibraryExports\physics_exports.h" />
     <ClInclude Include="LibraryExports\Player_Exports.h" />
     <ClInclude Include="memory.h" />
+    <ClInclude Include="RE\Class\CActEntityManager.h" />
     <ClInclude Include="RE\Class\CActionCameraManager.h" />
     <ClInclude Include="RE\Class\CActionCCCManager.h" />
     <ClInclude Include="RE\Class\CActionCtrlTypeManager.h" />
     <ClInclude Include="RE\Class\CActionMotionManager.h" />
     <ClInclude Include="RE\Class\CCameraBase.h" />
+    <ClInclude Include="RE\Class\CEnemyManager.h" />
     <ClInclude Include="RE\Class\CFileBase.h" />
     <ClInclude Include="RE\Class\CParticleManager.h" />
     <ClInclude Include="LibraryExports\CSequenceManager_Exports.h" />
     <ClInclude Include="LibraryExports\EntityMotion_Exports.h" />
     <ClInclude Include="LibraryExports\Entity_Exports.h" />
     <ClInclude Include="LibraryExports\FighterMode_Exports.h" />
+    <ClInclude Include="LibraryExports\Enemy_Exports.h" />
     <ClInclude Include="LibraryExports\Fighter_Exports.h" />
     <ClInclude Include="LibraryExports\HumanMotion_Exports.h" />
     <ClInclude Include="LibraryExports\Human_Exports.h" />
@@ -532,6 +537,7 @@
     <ClInclude Include="RE\Class\CSequenceManager.h" />
     <ClInclude Include="RE\Class\Entity.h" />
     <ClInclude Include="RE\Class\EntityBase.h" />
+    <ClInclude Include="RE\Class\Enemy.h" />
     <ClInclude Include="RE\Class\Fighter.h" />
     <ClInclude Include="RE\Class\FighterMode.h" />
     <ClInclude Include="RE\Class\Human.h" />
@@ -555,15 +561,20 @@
     <ClCompile Include="LibraryExports\CActionCCCManager_Exports.cpp" />
     <ClCompile Include="memory.cpp" />
     <ClCompile Include="OEStatics.cpp" />
+    <ClCompile Include="RE\Class\CActEntityManager.cpp" />
     <ClCompile Include="RE\Class\CActInputDeviceManager.cpp" />
     <ClCompile Include="RE\Class\CActionFighterManager.cpp" />
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="LibraryExports\Exports.cpp" />
+    <ClCompile Include="RE\Class\CActionHActCHPManager.cpp" />
     <ClCompile Include="RE\Class\CActionMotionManager.cpp" />
     <ClCompile Include="RE\Class\CActionReactorManager.cpp" />
+    <ClCompile Include="RE\Class\CEnemyManager.cpp" />
     <ClCompile Include="RE\Class\CParticleManager.cpp" />
     <ClCompile Include="RE\Class\CScenarioManager.cpp" />
     <ClCompile Include="RE\Class\Entity.cpp" />
+    <ClCompile Include="RE\Class\Enemy.cpp" />
+    <ClCompile Include="RE\Class\Fighter.cpp" />
     <ClCompile Include="RE\Class\FighterMode.cpp" />
     <ClCompile Include="RE\Class\Human.cpp" />
     <ClCompile Include="RE\Class\Input.cpp" />

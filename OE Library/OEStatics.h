@@ -15,6 +15,7 @@ class CActionParticleManager;
 class CActionCCCManager;
 class CActionMotionManager;
 class CActionBattleManager;
+class CActEntityManager;
 
 class OEStatics
 {
@@ -30,6 +31,7 @@ public:
     static CActionCCCManager** ActionCCCManager;
     static CActionMotionManager** ActionMotionManager;
     static CActionBattleManager** ActionCtrlTypeManager;
+    static CActEntityManager** ActionEntityManager;
 
     static void DoOffsets()
     {
@@ -53,6 +55,7 @@ public:
         ActionCCCManager = (CActionCCCManager**)resolve_relative_addr(PatternScan("48 8B 0D ? ? ? ? 48 85 C9 74 ? E8 ? ? ? ? 85 C0 0F 84 ? ? ? ? E8 ? ? ? ? 85 C0"));
         ActionMotionManager = (CActionMotionManager**)resolve_relative_addr(PatternScan("48 8B 0D ? ? ? ? E8 ? ? ? ? 8B 44 24"));
         ActionCtrlTypeManager = (CActionBattleManager**)resolve_relative_addr(PatternScan("48 89 1D ? ? ? ? 33 D2 41 B8"));
+        ActionEntityManager = (CActEntityManager**)resolve_relative_addr(PatternScan("48 8B 0D ? ? ? ? E9 ? ? ? ? 8B 91"));
 #endif
 #if Y0DC
         ActionManager = (CActionManager**)(resolve_relative_addr(PatternScan("48 8B 05 ? ? ? ? 4C 8B A4 24 ? ? ? ? 48 8B B4 24")));

@@ -21,7 +21,7 @@ extern "C"
 	{
 		if (fighterStatus == nullptr)
 			return;
-			
+
 		fighterStatus->CurrentHealth = value;
 	}
 
@@ -138,5 +138,46 @@ extern "C"
 			return;
 
 		fighter->inputInfo.buttonMask = val;
+	}
+
+
+	OE_LIBRARY_EXPORT inline bool OE_LIB_FIGHTER_IS_NPC(Fighter* fighter)
+	{
+		if (fighter == nullptr)
+			return false;
+
+		return fighter->IsNpc();
+	}
+
+	OE_LIBRARY_EXPORT inline bool OE_LIB_FIGHTER_IS_ENEMY(Fighter* fighter)
+	{
+		if (fighter == nullptr)
+			return false;
+
+		return fighter->IsEnemy();
+	}
+
+	OE_LIBRARY_EXPORT inline bool OE_LIB_FIGHTER_IS_DEAD(Fighter* fighter)
+	{
+		if (fighter == nullptr)
+			return false;
+
+		return fighter->IsDead();
+	}
+
+	OE_LIBRARY_EXPORT inline float OE_LIB_FIGHTER_GET_HEALTH_PERCENTAGE(Fighter* fighter)
+	{
+		if (fighter == nullptr)
+			return 0;
+
+		return fighter->GetHealthPercentage();
+	}
+
+	OE_LIBRARY_EXPORT inline void OE_LIB_FIGHTER_EQUIP_REACTOR(Fighter* fighter, int reactorID, int handID)
+	{
+		if (fighter == nullptr)
+			return;
+
+		return fighter->EquipReactor(handID, reactorID);
 	}
 }

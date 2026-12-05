@@ -16,6 +16,10 @@ namespace OELibrary
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_HACTCHPMANAGER_GET_HACT_REPLACE", CallingConvention = CallingConvention.Cdecl)]
         internal static extern IntPtr OELib_HActCHPManager_GetHactReplace(int type);
 
+        [DllImport("OE Library.dll", EntryPoint = "OE_LIB_HACTCHPMANAGER_IS_HACT_BUSY", CallingConvention = CallingConvention.Cdecl)]
+        [return: MarshalAs(UnmanagedType.U1)]
+        public static extern bool IsHActBusy();
+
         public static string CurrentName
         {
             get

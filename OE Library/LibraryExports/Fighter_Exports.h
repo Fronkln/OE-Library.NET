@@ -17,7 +17,7 @@ extern "C"
 			return fighterStatus->CurrentHealth;
 	}
 
-	OE_LIBRARY_EXPORT inline void OE_LIB_FIGHTERBATTLESTATUS_SETTER_CURRENT_HEALTH(FighterBattleStatus* fighterStatus, int value)
+	OE_LIBRARY_EXPORT inline void OE_LIB_FIGHTERBATTLESTATUS_SETTER_CURRENT_HEALTH(FighterBattleStatus* fighterStatus, short value)
 	{
 		if (fighterStatus == nullptr)
 			return;
@@ -33,7 +33,7 @@ extern "C"
 			return fighterStatus->MaxHealth;
 	}
 
-	OE_LIBRARY_EXPORT inline void OE_LIB_FIGHTERBATTLESTATUS_SETTER_MAX_HEALTH(FighterBattleStatus* fighterStatus, int value)
+	OE_LIBRARY_EXPORT inline void OE_LIB_FIGHTERBATTLESTATUS_SETTER_MAX_HEALTH(FighterBattleStatus* fighterStatus, short value)
 	{
 		if (fighterStatus == nullptr)
 			return;

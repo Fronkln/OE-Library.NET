@@ -33,5 +33,16 @@ namespace OELibrary
 
             return result;
         }
+
+        public static string[] GetEnabledMods()
+        {
+            int modsCount = GetModCount();
+            string[] modNames = new string[modsCount];
+
+            for (int i = 0; i < modsCount; i++)
+                modNames[i] = Marshal.PtrToStringAnsi(GetModName(i));
+
+            return modNames;
+        }
     }
 }

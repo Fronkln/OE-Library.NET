@@ -13,13 +13,13 @@ namespace OELibrary
 
 
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_FIGHTERBATTLESTATUS_GETTER_CURRENT_HEALTH", CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int OELib_FighterBattleStatus_Getter_Current_Health(IntPtr fighter);
+        internal static extern short OELib_FighterBattleStatus_Getter_Current_Health(IntPtr fighter);
 
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_FIGHTERBATTLESTATUS_SETTER_CURRENT_HEALTH", CallingConvention = CallingConvention.Cdecl)]
         internal static extern void OELib_FighterBattleStatus_Setter_Current_Health(IntPtr fighter, int health);
 
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_FIGHTERBATTLESTATUS_GETTER_MAX_HEALTH", CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int OELib_FighterBattleStatus_Getter_Max_Health(IntPtr fighter);
+        internal static extern short OELib_FighterBattleStatus_Getter_Max_Health(IntPtr fighter);
 
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_FIGHTERBATTLESTATUS_SETTER_MAX_HEALTH", CallingConvention = CallingConvention.Cdecl)]
         internal static extern void OELib_FighterBattleStatus_Setter_Max_Health(IntPtr fighter, int health);
@@ -42,7 +42,7 @@ namespace OELibrary
             }
         }
 
-        public int CurrentHealth
+        public short CurrentHealth
         {
             get
             {
@@ -53,7 +53,7 @@ namespace OELibrary
                 OELib_FighterBattleStatus_Setter_Current_Health(Pointer, value);
             }
         }
-        public int MaxHealth
+        public short MaxHealth
         {
             get
             {

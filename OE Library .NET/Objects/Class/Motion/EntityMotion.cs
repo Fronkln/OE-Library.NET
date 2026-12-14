@@ -5,6 +5,7 @@ namespace OELibrary
 {
     public class EntityMotion
     {
+
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_ENTITYMOTION_SET_SCALE", CallingConvention = CallingConvention.Cdecl)]
         internal static extern void OELib_EntityMotion_SetScale(IntPtr ent, Vector3 scale);
 

@@ -63,7 +63,7 @@
     <ClInclude Include="RE\Class\Motion\EntityMotion.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="RE\Class\Motion\UnkMotionClass1.h">
+    <ClInclude Include="RE\Class\Motion\BoneMotion.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="RE\Class\Motion\HumanMotion.h">
@@ -231,6 +231,36 @@
     <ClInclude Include="LibraryExports\CEnemyManager_Exports.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="RE\Class\EntityModule.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RE\Class\EntityModuleMap.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="LibraryExports\CEntityModuleMap_Exports.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RE\Class\HumanEquipModule.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="LibraryExports\HumanEquip_Exports.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RE\Class\CActionSkillManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="LibraryExports\CActionSkillManager_Exports.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RE\Class\Motion\SkeletalMotion.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RE\Class\CActionHActManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="LibraryExports\CActionHActManager_Exports.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
@@ -306,6 +336,21 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="RE\Class\CEnemyManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RE\Class\EntityModuleMap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RE\Class\HumanEquipModule.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RE\Class\CActionSkillManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RE\Class\Motion\EntityMotion.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RE\Class\CActionHActManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

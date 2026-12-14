@@ -19,5 +19,11 @@ namespace OELibrary
         public bool IsPlayer() => OELib_Human_IsPlayer(Pointer);
         public int GetFighterIndex() => OELib_Human_GetFighterIndex(Pointer);
         public bool IsFighter() => GetFighterIndex() != -1;
+
+
+        public ReactiveObject GetEquippedReactiveObject(EquipHandID slot)
+        {
+            return GetModule<HumanEquipModule>(EntityModuleID.HumanEquip).GetEquippedReactiveObject(slot);
+        }
     }
 }

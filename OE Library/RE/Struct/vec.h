@@ -12,7 +12,7 @@
 
 #ifndef VECTOR4F
 #define VECTOR4F
-struct vec4f
+struct alignas(16) vec4f
 {
 
 public:

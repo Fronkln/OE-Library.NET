@@ -4,7 +4,8 @@ class FighterBattleStatus
 public:
 	char pad_0000[22]; //0x0000
 	int16_t CurrentHealth; //0x0016
-	int32_t MaxHealth; //0x0018
+	int16_t MaxHealth; //0x0018
+	char pad_001A[2]; //0x001A
 	float CurrentHeat; //0x001C
 	int16_t N0000669D; //0x0020
 	uint16_t N0000666C; //0x0022

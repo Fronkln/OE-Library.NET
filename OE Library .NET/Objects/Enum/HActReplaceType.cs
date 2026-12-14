@@ -19,6 +19,7 @@
         ZA_HUNPC0,
         ZA_HUNPC1,
         ZA_WETAG0,
+        ZA_WEPLAYER,
         ZA_WEPLAYERL,
         ZA_WEPLAYERR,
         ZA_WENPC0,

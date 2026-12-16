@@ -261,6 +261,12 @@
     <ClInclude Include="LibraryExports\CActionHActManager_Exports.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="RE\Class\CScenarioStateManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="LibraryExports\CScenarioStateManager_Exports.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
@@ -351,6 +357,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="RE\Class\CActionHActManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RE\Class\CScenarioStateManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

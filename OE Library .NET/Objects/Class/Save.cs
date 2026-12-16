@@ -24,10 +24,34 @@ namespace OELibrary
         {
             get
             {
-                //this is so ass holy shit
+                return GetCurrentChapterID();
+            }
+        }
+
+        private static int m_yk1FirstChapterStateGroup = 9;
+        private static int[] m_yk1ChapterCompletionStates = { 53, 28, 37, 31, 24, 41, 40, 25, 8, 23, 44, 10, 22 };
+
+        private static int GetCurrentChapterID()
+        {
+            if (!OE.IsYK1() || SequenceManager.MissionID == MissionID.ULTIMATE_BATTLE)
+            {
                 int value = SequenceManager.SaveHeaderValues;
                 return BitConverter.GetBytes(value)[2];
             }
+
+            //padv
+            if (ScenarioStateManager.CheckState(1, 17) || ScenarioStateManager.CheckState(5, 3))
+                return m_yk1ChapterCompletionStates.Length;
+
+            for (int i = 0; i < m_yk1ChapterCompletionStates.Length; i++)
+            {
+                int stateGroup = m_yk1FirstChapterStateGroup + i;
+                
+                if (ScenarioStateManager.CheckState(stateGroup, 0) && ScenarioStateManager.CheckState(stateGroup, m_yk1ChapterCompletionStates[i], false))
+                    return i;
+            }
+
+            return 0;
         }
     }
 }

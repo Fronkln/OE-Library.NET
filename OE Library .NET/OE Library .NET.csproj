@@ -179,6 +179,7 @@
     <Compile Include="Objects\Class\ReactiveObject.cs" />
     <Compile Include="Objects\Class\RenderableEntity.cs" />
     <Compile Include="Objects\Class\Save.cs" />
+    <Compile Include="Objects\Class\ScenarioStateManager.cs" />
     <Compile Include="Objects\Class\SequenceManager.cs" />
     <Compile Include="Objects\Class\UnmanagedObject.cs" />
     <Compile Include="Objects\Class\UnmanagedVirtualObject.cs" />

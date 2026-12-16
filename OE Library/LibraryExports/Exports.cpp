@@ -21,6 +21,7 @@
 #include "CActionCtrlTypeManager_Exports.h"
 #include "CActionSkillManager_Exports.h"
 #include "CActEntityManager_Exports.h"
+#include "CScenarioStateManager_Exports.h"
 #include "CEnemyManager_Exports.h"
 #include "CEntityModuleMap_Exports.h"
 #include "HumanEquip_Exports.h"

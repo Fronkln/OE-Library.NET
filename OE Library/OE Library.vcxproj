@@ -357,7 +357,7 @@
       <EnableUAC>false</EnableUAC>
     </Link>
     <PostBuildEvent>
-      <Command>copy /Y "$(TargetDir)$(ProjectName).dll" "C:\Program Files (x86)\Steam\steamapps\common\Yakuza Kiwami\media\srmm-libs\ae8ee30b-f8f7-4b12-92a9-19093a1190f7\OELib\$(ProjectName).dll"</Command>
+      <Command>copy /Y "$(TargetDir)$(ProjectName).dll" "C:\Program Files (x86)\Steam\steamapps\common\Yakuza Kiwami\media\srmm-libs\d31e749d-8502-4c93-a9fc-d7d6be3fc147\OELib\$(ProjectName).dll"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Y0DC Debug|x64'">
@@ -402,7 +402,7 @@
       <EnableUAC>false</EnableUAC>
     </Link>
     <PostBuildEvent>
-      <Command>copy /Y "$(TargetDir)$(ProjectName).dll" "C:\Program Files (x86)\Steam\steamapps\common\Yakuza Kiwami\media\srmm-libs\ae8ee30b-f8f7-4b12-92a9-19093a1190f7\OELib\$(ProjectName).dll"</Command>
+      <Command>copy /Y "$(TargetDir)$(ProjectName).dll" "C:\Program Files (x86)\Steam\steamapps\common\Yakuza Kiwami\media\srmm-libs\d31e749d-8502-4c93-a9fc-d7d6be3fc147\OELib\$(ProjectName).dll"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Y0 Debug|x64'">

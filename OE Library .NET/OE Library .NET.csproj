@@ -220,7 +220,7 @@
     <PostBuildEvent>copy /Y "$(TargetDir)$(TargetName).exe" "H:\steamapps2\steamapps\common\Yakuza Kiwami\media\$(TargetName).dll"</PostBuildEvent>
   </PropertyGroup>
   <PropertyGroup>
-    <PostBuildEvent>copy /Y "$(TargetDir)$(TargetName).exe" "C:\Program Files (x86)\Steam\steamapps\common\Yakuza Kiwami\media\srmm-libs\ae8ee30b-f8f7-4b12-92a9-19093a1190f7\OELib\$(TargetName).dll"</PostBuildEvent>
+    <PostBuildEvent>copy /Y "$(TargetDir)$(TargetName).exe" "C:\Program Files (x86)\Steam\steamapps\common\Yakuza Kiwami\media\srmm-libs\d31e749d-8502-4c93-a9fc-d7d6be3fc147\OELib\$(TargetName).dll"</PostBuildEvent>
   </PropertyGroup>
   <PropertyGroup>
     <PreBuildEvent>

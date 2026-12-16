@@ -22,5 +22,8 @@ namespace OELibrary
 
         public static string GetPreloadedHActName(int index) => Marshal.PtrToStringAnsi(ActionHActManager_GetPreloadedHActName(index));
 
+        [DllImport("OE Library.dll", EntryPoint = "OE_LIB_ACTIONHACTMANAGER_GET_PLAYING_HACT", CallingConvention = CallingConvention.Cdecl)]
+        public static extern IntPtr GetPlayingHAct();
+
     }
 }

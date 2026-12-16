@@ -40,7 +40,7 @@ OE_LIBRARY_EXPORT inline int OE_LIB_ACTIONHACTMANAGER_GET_PRELOADED_HACT_STATUS(
     if (hact == nullptr)
         return 0;
 
-    return hact->header->state;
+    return hact->hact->state;
 }
 
 OE_LIBRARY_EXPORT inline int OE_LIB_ACTIONHACTMANAGER_GET_PRELOADED_HACT_ID(int index)
@@ -62,4 +62,14 @@ OE_LIBRARY_EXPORT inline int OE_LIB_ACTIONHACTMANAGER_GET_PRELOADED_HACT_ID(int 
 OE_LIBRARY_EXPORT inline void OE_LIB_ACTIONHACTMANAGER_UNLOAD_HACT(int index)
 {
     CActionHActManager::UnloadHAct(index);
+}
+
+OE_LIBRARY_EXPORT inline void* OE_LIB_ACTIONHACTMANAGER_GET_PLAYING_HACT()
+{
+    CActionHActManager* hMan = *OEStatics::ActionHActManager;
+
+    if (hMan == nullptr)
+        return 0;
+
+    return hMan->GetPlayingHAct();
 }

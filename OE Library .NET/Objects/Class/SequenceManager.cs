@@ -44,7 +44,7 @@ namespace OELibrary
 
         public static bool IsBattleMission(MissionID missionID)
         {
-            return missionID == MissionID.BATTLE || missionID == MissionID.ULTIMATE_BATTLE || missionID == MissionID.TUTORIAL || missionID == MissionID.TOUGIJYO;
+            return missionID == MissionID.BATTLE || missionID == MissionID.ULTIMATE_BATTLE || missionID == MissionID.TUTORIAL || missionID == MissionID.TOUGIJYO || missionID == MissionID.RANDOM_ENCOUNT;
         }
     }
 }

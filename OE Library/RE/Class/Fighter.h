@@ -88,5 +88,7 @@ public:
 	bool IsDead();
 	float GetHealthPercentage();
 	void EquipReactor(int handID, int reactorID);
+	void LoadVoicerResources();
+	void ClearBattleState();
 }; //Size: 0x32A8
 #pragma pack(pop)

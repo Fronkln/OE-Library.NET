@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Runtime.InteropServices;
 
-
 namespace OELibrary
 {
     public class Fighter : Human
@@ -47,6 +46,13 @@ namespace OELibrary
 
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_FIGHTER_EQUIP_REACTOR", CallingConvention = CallingConvention.Cdecl)]
         internal static extern void OELib_Fighter_EquipReactor(IntPtr fighter, int reactorID, EquipHandID handID);
+
+        [DllImport("OE Library.dll", EntryPoint = "OE_LIB_FIGHTER_LOAD_VOICER_RESOURCES", CallingConvention = CallingConvention.Cdecl)]
+        internal static extern void OELib_Fighter_LoadVoicerResources(IntPtr fighter);
+
+
+        [DllImport("OE Library.dll", EntryPoint = "OE_LIB_FIGHTER_CLEAR_BATTLE_STATE", CallingConvention = CallingConvention.Cdecl)]
+        internal static extern void OELib_Fighter_ClearBattleState(IntPtr fighter);
 
         public FighterBattleStatus BattleStatus
         {
@@ -134,6 +140,16 @@ namespace OELibrary
         public void EquipReactor(int reactorID, EquipHandID handID)
         {
             OELib_Fighter_EquipReactor(Pointer, reactorID, handID);
+        }
+
+        public void LoadVoicerResources()
+        {
+            OELib_Fighter_LoadVoicerResources(Pointer + 0x1360); //this function does NOT take fighter as argument
+        }
+
+        public void ClearBattleState()
+        {
+            OELib_Fighter_ClearBattleState(Pointer);
         }
     }
 }

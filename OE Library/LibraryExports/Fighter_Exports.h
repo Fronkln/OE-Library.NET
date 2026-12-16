@@ -180,4 +180,20 @@ extern "C"
 
 		return fighter->EquipReactor(handID, reactorID);
 	}
+
+	OE_LIBRARY_EXPORT inline void OE_LIB_FIGHTER_LOAD_VOICER_RESOURCES(Fighter* fighter)
+	{
+		if (fighter == nullptr)
+			return;
+
+		return fighter->LoadVoicerResources();
+	}
+
+	OE_LIBRARY_EXPORT inline void OE_LIB_FIGHTER_CLEAR_BATTLE_STATE(Fighter* fighter)
+	{
+		if (fighter == nullptr)
+			return;
+
+		return fighter->ClearBattleState();
+	}
 }

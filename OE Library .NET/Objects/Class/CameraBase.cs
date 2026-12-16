@@ -13,13 +13,13 @@ namespace OELibrary
         internal static extern Vector4 OELib_CameraBase_Getter_CurrentPosition(IntPtr cam);
 
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_CCAMERABASE_SETTER_CURRENT_POSITION", CallingConvention = CallingConvention.Cdecl)]
-        internal static extern void OELib_CameraBase_Setter_CurrentPosition(IntPtr cam, Vector4 pos);
+        internal static extern void OELib_CameraBase_Setter_CurrentPosition(IntPtr cam, ref Vector4 pos);
 
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_CCAMERABASE_GETTER_FOCUS_POSITION", CallingConvention = CallingConvention.Cdecl)]
         internal static extern Vector4 OELib_CameraBase_Getter_FocusPosition(IntPtr cam);
 
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_CCAMERABASE_SETTER_FOCUS_POSITION", CallingConvention = CallingConvention.Cdecl)]
-        internal static extern void OELib_CameraBase_Setter_FocusPosition(IntPtr cam, Vector4 pos);
+        internal static extern void OELib_CameraBase_Setter_FocusPosition(IntPtr cam, ref Vector4 pos);
 
 
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_CCAMERABASE_GETTER_MATRIX", CallingConvention = CallingConvention.Cdecl)]
@@ -52,7 +52,8 @@ namespace OELibrary
             }
             set
             {
-                OELib_CameraBase_Setter_CurrentPosition(Pointer, value);
+                Vector4 vec = (Vector4)value;
+                OELib_CameraBase_Setter_CurrentPosition(Pointer, ref vec);
             }
         }
 
@@ -64,7 +65,8 @@ namespace OELibrary
             }
             set
             {
-                OELib_CameraBase_Setter_FocusPosition(Pointer, value);
+                Vector4 vec = (Vector4)value;
+                OELib_CameraBase_Setter_FocusPosition(Pointer, ref vec);
             }
         }
 

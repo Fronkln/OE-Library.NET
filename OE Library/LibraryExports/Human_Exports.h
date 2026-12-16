@@ -10,13 +10,13 @@ OE_LIBRARY_EXPORT inline HumanMotion* OE_LIB_HUMAN_GETTER_MOTION(Human* human)
     return human->motionPtr;
 }
 
-OE_LIBRARY_EXPORT inline void OE_LIB_HUMAN_WARP_TO_POSITION(Human* human, __m128* pos)
+OE_LIBRARY_EXPORT inline void OE_LIB_HUMAN_WARP_TO_POSITION(Human* human, float* pos)
 {
     if (human == nullptr)
         return;
 
-    __m128 vec4 = *pos;
-    human->WarpToPosition(vec4);
+    __m128 position = _mm_loadu_ps(pos);
+    human->WarpToPosition(position);
 }
 
 OE_LIBRARY_EXPORT inline bool OE_LIB_HUMAN_IS_PLAYER(Human* human)

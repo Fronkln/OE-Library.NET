@@ -16,7 +16,7 @@ namespace OELibrary
         internal static extern void OELib_EntityMotion_SetPosition(IntPtr ent, Vector3 scale);
 
         [DllImport("OE Library.dll", EntryPoint = "OE_LIB_ENTITYMOTION_GET_POSITION", CallingConvention = CallingConvention.Cdecl)]
-        internal static extern Vector3 OELib_EntityMotion_GetPosition(IntPtr ent);
+        internal static extern Vector4 OELib_EntityMotion_GetPosition(IntPtr ent);
 
         public IntPtr Pointer;
 

@@ -38,12 +38,14 @@ extern "C"
 		return reg->position;
 	}
 
-	OE_LIBRARY_EXPORT inline void OE_LIB_HACTREPLACE_SETTER_POSITION(HActRegister* reg, vec4f* pos)
+	OE_LIBRARY_EXPORT inline void OE_LIB_HACTREPLACE_SETTER_POSITION(HActRegister* reg, vec3f* pos)
 	{
 		if (reg == nullptr)
 			return;
 
-		reg->position = *pos;
+		reg->position.x = pos->x;
+		reg->position.y = pos->y;
+		reg->position.z = pos->z;
 	}
 
 	OE_LIBRARY_EXPORT inline int OE_LIB_HACTREPLACE_GETTER_FIGHTER_UID(HActRegister* reg)

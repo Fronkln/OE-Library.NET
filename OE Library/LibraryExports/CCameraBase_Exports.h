@@ -10,12 +10,12 @@ OE_LIBRARY_EXPORT inline vec4f OE_LIB_CCAMERABASE_GETTER_CURRENT_POSITION(CCamer
 	return camera->currentPosition;
 }
 
-OE_LIBRARY_EXPORT inline void OE_LIB_CCAMERABASE_SETTER_CURRENT_POSITION(CCameraBase* camera, vec4f position)
+OE_LIBRARY_EXPORT inline void OE_LIB_CCAMERABASE_SETTER_CURRENT_POSITION(CCameraBase* camera, float* position)
 {
 	if (camera == nullptr)
 		return;
 
-	camera->currentPosition = position;
+	camera->currentPosition = vec4f(position[0], position[1], position[2], position[3]);
 }
 
 OE_LIBRARY_EXPORT inline vec4f OE_LIB_CCAMERABASE_GETTER_FOCUS_POSITION(CCameraBase* camera)
@@ -26,12 +26,12 @@ OE_LIBRARY_EXPORT inline vec4f OE_LIB_CCAMERABASE_GETTER_FOCUS_POSITION(CCameraB
 	return camera->focusPos;
 }
 
-OE_LIBRARY_EXPORT inline void OE_LIB_CCAMERABASE_SETTER_FOCUS_POSITION(CCameraBase* camera, vec4f position)
+OE_LIBRARY_EXPORT inline void OE_LIB_CCAMERABASE_SETTER_FOCUS_POSITION(CCameraBase* camera, float* position)
 {
 	if (camera == nullptr)
 		return;
 
-	camera->focusPos = position;
+	camera->focusPos = vec4f(position[0], position[1], position[2], position[3]);
 }
 
 OE_LIBRARY_EXPORT inline Matrix4x4 OE_LIB_CCAMERABASE_GETTER_MATRIX(CCameraBase* camera)

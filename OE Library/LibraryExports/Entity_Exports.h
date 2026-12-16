@@ -26,13 +26,13 @@ OE_LIBRARY_EXPORT inline vec4f OE_LIB_ENTITY_GET_POSITION(Entity* ent)
     return ent->entityPosition;
 }
 
-OE_LIBRARY_EXPORT inline void OE_LIB_ENTITY_WARP_TO_POSITION(Entity* entity, __m128* pos)
+OE_LIBRARY_EXPORT inline void OE_LIB_ENTITY_WARP_TO_POSITION(Entity* entity, float* pos)
 {
     if (entity == nullptr)
         return;
 
-	__m128 poss = *pos;
-    entity->WarpToPosition(poss);
+    __m128 position = _mm_loadu_ps(pos);
+    entity->WarpToPosition(position);
 }
 
 OE_LIBRARY_EXPORT inline CEntityModule* OE_LIB_ENTITY_GET_MODULE(Entity* entity, int id)

@@ -45,11 +45,13 @@ public:
         DoOffsetsY0();
 #endif
 
-#if YK1
+#if YK1 && !YK1R
         DoOffsetsYK1();
 #endif
 
-#if Y0 || YK1
+#if YK1R
+        DoOffsetsYK1R();
+#elif !NEXT_GEN
         ActionManager = (CActionManager**)(resolve_relative_addr(PatternScan("48 8B 0D ? ? ? ? E8 ? ? ? ? B9 ? ? ? ? E8 ? ? ? ? 48 89 44 24 38 48 85 C0 74 ? 48 8B C8 E8 ? ? ? ? EB ?")));
         SequenceManager = (CSequenceManager**)resolve_relative_addr(PatternScan("48 8B 05 ? ? ? ? 4C 8B 0F"));
         ScenarioManager = (CScenarioManager**)resolve_relative_addr(PatternScan("48 8B 0D ? ? ? ? 45 33 C9 45 8D 41 ? E8 ? ? ? ? 8B 4B"));
@@ -86,4 +88,25 @@ public:
     static void DoOffsetsYK1()
     {
     }
+
+#if YK1R
+    static void DoOffsetsYK1R()
+    {
+        ActionManager = (CActionManager**)(resolve_relative_addr(PatternScan("48 8B 0D ? ? ? ? E8 ? ? ? ? B9 20 00 00 00 E8 ? ? ? ? 48 89 44 24 30 48 85 C0 74 ? 48 8B C8")));
+        SequenceManager = (CSequenceManager**)resolve_relative_addr(PatternScan("48 8B 05 ? ? ? ? 48 85 C0 74 ? 48 8B 40 50 48 63 88 20 07 00 00"));
+        ScenarioManager = (CScenarioManager**)resolve_relative_addr(PatternScan("48 8B 0D ? ? ? ? E8 ? ? ? ? 45 33 C9 45 33 C0 33 D2 48 8D 4C 24 70"));
+        ScenarioStateManager = (CScenarioStateManager**)resolve_relative_addr(PatternScan("48 8B 0D ? ? ? ? E8 ? ? ? ? B9 ? ? ? ? 85 C0"));
+        ActionCameraManager = (CActionCameraManager**)resolve_relative_addr(PatternScan("48 89 1D ? ? ? ? 48 C7 83 48 0D 00 00 FF FF FF FF"));
+        ActionReactorManager = (CActionReactorManager**)resolve_relative_addr(PatternScan("4C 8B 35 ? ? ? ? 4D 85 F6 74 ? 48 89 74 24 50"));
+        ActionFighterManager = (CActionFighterManager**)resolve_relative_addr(PatternScan("48 8B 0D ? ? ? ? BA ? ? ? ? E8 ? ? ? ? 48 8B 0D ? ? ? ? BA ? ? ? ? 48 81 C1 ? ? ? ?"));
+        ActionHActManager = (CActionHActManager**)resolve_relative_addr(PatternScan("48 8B 0D ? ? ? ? E8 ? ? ? ? 48 85 C0 74 ? F3 0F 10 80 4C 03 00 00"));
+        ActionHActCHPManager = (CActionHActCHPManager**)resolve_relative_addr(PatternScan("48 89 1D ? ? ? ? 48 8D 8B 68 01 00 00"));
+        ActionParticleManager = (CActionParticleManager**)resolve_relative_addr(PatternScan("48 8B 0D ? ? ? ? 48 85 C9 74 ? 8B 84 24 80 00 00 00"));
+        ActionCCCManager = (CActionCCCManager**)resolve_relative_addr(PatternScan("48 8B 0D ? ? ? ? 48 85 C9 74 ? E8 ? ? ? ? 85 C0 0F 84 ? ? ? ? E8 ? ? ? ? 85 C0"));
+        ActionMotionManager = (CActionMotionManager**)resolve_relative_addr(PatternScan("48 8B 0D ? ? ? ? E8 ? ? ? ? 8B 44 24"));
+        ActionCtrlTypeManager = (CActionBattleManager**)resolve_relative_addr(PatternScan("48 89 1D ? ? ? ? 33 D2 41 B8"));
+        ActionEntityManager = (CActEntityManager**)resolve_relative_addr(PatternScan("48 8B 0D ? ? ? ? E9 ? ? ? ? 8B 91"));
+        ActionSkillManager = (CActionSkillManager**)resolve_relative_addr(PatternScan("48 8B 0D ? ? ? ? 48 85 C9 74 ? 48 8D 53 50 48 89 7C 24 30"));
+    }
+#endif
 };

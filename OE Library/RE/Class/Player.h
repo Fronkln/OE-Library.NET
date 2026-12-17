@@ -13,7 +13,7 @@ class Player : public Fighter
 
 public:
 	static int GetID() {
-#if YK1
+#if YK1 && !YK1R
 		return 0;
 #endif
 		return ASM_GetID();

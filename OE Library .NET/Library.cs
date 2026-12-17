@@ -37,6 +37,12 @@ namespace OELibrary
                 OE.LogInfo("BaseDirectory: " + BaseDirectory);
                 OE.LogInfo("OELibrary path: " + libPath);
 
+                if(!File.Exists(libPath))
+                {
+                    OE.LogError("Library file does not exist! Faulty/broken install?");
+                    return;
+                }
+
                 if (LoadLibrary(libPath) == IntPtr.Zero)
                 {
                     OE.LogError("Failed to load the library! " + "GetLastWinError32:" + Marshal.GetLastWin32Error());
@@ -68,7 +74,7 @@ namespace OELibrary
             }
             catch (Exception ex)
             {
-                OE.LogError("Library initialization error!:  " + ex.Message);
+                OE.LogError("Library initialization error!:  " + ex.Message + "\n" + ex.StackTrace);
             }
         }
 

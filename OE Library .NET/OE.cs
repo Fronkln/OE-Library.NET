@@ -144,9 +144,9 @@ namespace OELibrary
 
         internal static void Init()
         {
-            m_isYK1 = CPP.PatternSearch("50 75 72 63 68 61 73 65 20 74 68 65 20 59 61 6B 75 7A 61 20 30 20 50 6C 61 79 53 74 61 74 69 6F 6E 3F 56 69 74 61 20 47 61 6D 65 20 50 61 63 6B") == IntPtr.Zero;
-            m_isY0DC = !m_isYK1 && CPP.PatternSearch("48 89 44 24 20 48 8B D5 48 8B 0D ? ? ? ?") == IntPtr.Zero;
-            m_isYK1R = !m_isYK1 && !m_isY0DC && CPP.PatternSearch("BA ? ? ? ? B9 ? ? ? ? E8 ? ? ? ? 48 8B D8 48 8D 4C 24 ? E8 ? ? ? ? 90 48 89 5C 24 ? 48 85 DB 74 ? 44 8B CE") != IntPtr.Zero;
+            m_isYK1R = CPP.PatternSearch("BA ? ? ? ? B9 ? ? ? ? E8 ? ? ? ? 48 8B D8 48 8D 4C 24 ? E8 ? ? ? ? 90 48 89 5C 24 ? 48 85 DB 74 ? 44 8B CE") != IntPtr.Zero;
+            m_isYK1 = CPP.PatternSearch("88 98 F0 01 00 00") != IntPtr.Zero;
+            m_isY0DC = !m_isYK1 && !m_isYK1R && CPP.PatternSearch("48 89 44 24 20 48 8B D5 48 8B 0D ? ? ? ?") == IntPtr.Zero;
         }
 
         public static Player GetPlayer()

@@ -14,7 +14,7 @@ namespace OELibrary
 
             int size;
 
-            if (!OE.IsY0DC())
+            if (!OE.IsNextGen())
                 size = OE.IsYK1() ? 856 : 848;
             else
                 size = 400;

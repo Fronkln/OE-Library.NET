@@ -123,6 +123,24 @@ OE_LIBRARY_EXPORT inline void OE_LIB_ACTIONFIGHTERMANAGER_DESTROY_FIGHTER(int in
 	fman->fightersToDestroy |= val;
 }
 
+OE_LIBRARY_EXPORT inline void OE_LIB_ACTIONFIGHTERMANAGER_SET_FIGHTER_DESTROY_FLAG(int index, bool destroy)
+{
+	if (index == -1)
+		return;
+
+	CActionFighterManager* fman = *OEStatics::ActionFighterManager;
+
+	if (fman == nullptr)
+		return;
+
+	unsigned long long val = (static_cast<unsigned long long>(1) << 63 - index);
+
+	if (destroy)
+		fman->fightersToDestroy |= val;
+	else
+		fman->fightersToDestroy &= ~val;
+}
+
 OE_LIBRARY_EXPORT inline Fighter* OE_LIB_ACTIONFIGHTERMANAGER_GET_PLAYER()
 {
 	CActionFighterManager* fman = *OEStatics::ActionFighterManager;

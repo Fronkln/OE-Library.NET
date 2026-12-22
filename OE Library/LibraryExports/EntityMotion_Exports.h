@@ -38,3 +38,10 @@ OE_LIBRARY_EXPORT inline void OE_LIB_ENTITYMOTION_SET_SCALE(EntityMotion* mot, v
     mot->scaleY = scale.y;
     mot->scaleZ = scale.z;
 }
+
+OE_LIBRARY_EXPORT inline void OE_LIB_ENTITYMOTION_SET_YAW_ROTATION(EntityMotion* mot, int rotation)
+{
+    if (mot == nullptr)
+        return;
+
+}
